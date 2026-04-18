@@ -1,27 +1,30 @@
-// Get display element
-const display = document.getElementById("display");
+// Get textarea (display)
+const answerArea = document.getElementById("answerarea");
 
-// Append value to display
-function appendValue(value) {
-    display.value += value;
+// Append values to display
+function myAppend(value) {
+    answerArea.value += value;
 }
 
 // Clear display
-function clearDisplay() {
-    display.value = "";
-}
-
-// Delete last character
-function deleteLast() {
-    display.value = display.value.slice(0, -1);
+function clearAnswer() {
+    answerArea.value = "";
 }
 
 // Calculate result
-function calculateResult() {
+function calculate() {
     try {
-        // Evaluate expression safely
-        display.value = eval(display.value);
+        let expression = answerArea.value;
+
+        // Replace ^ with ** for exponentiation
+        expression = expression.replace(/\^/g, "**");
+
+        // Evaluate expression
+        let result = eval(expression);
+
+        // Show result
+        answerArea.value = result;
     } catch (error) {
-        display.value = "Error";
+        answerArea.value = "Error";
     }
 }
